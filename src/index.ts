@@ -1,16 +1,15 @@
 import express from 'express';
-import authRouter from './routes/authRoutes';
-import { authenticate } from './middleware/authMiddleware';
-import dashboardRouter from './routes/dashboardRouter';
+import { items, idCounter } from './dataStore.js';
 
 const app = express();
+const port = process.env.PORT ?? 3000;
+
 app.use(express.json());
 
-app.use('/auth', authRouter);
-app.use('/api/dashboard', dashboardRouter);
-
-app.get('/profile', authenticate, (req, res) => {
-  res.json({ userId: (req as any).userId });
+app.get('/', (_req, res) => {
+  res.send('Hello World!');
 });
 
-app.listen(3000, () => console.log('Server running on :3000'));
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
+});
