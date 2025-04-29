@@ -15,4 +15,10 @@ export const items: Item[] = [
   },
 ];
 
-export let idCounter: number = items.length + 1;
+let idCounter: number = items.length + 1;
+
+export function getNextId(): number {
+  const id = idCounter;
+  idCounter += 1;
+  return id;
+}
