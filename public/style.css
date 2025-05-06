@@ -1,0 +1,112 @@
+/* Reset margins and padding */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base styles (mobile-first) */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;  /* smaller for mobile */
+  line-height: 1.6;
+  color: #333;
+  background-color: #f9f9f9;
+}
+
+/* Container for centering content */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;  /* smaller padding on mobile */
+}
+
+/* Header styles */
+header {
+  display: flex;
+  flex-direction: column;  /* vertical on mobile */
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+
+/* Logo styling */
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Navigation list */
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;   /* vertical on mobile */
+  align-items: center;
+  gap: 10px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #0077cc;
+  font-size: 1rem;
+  padding: 5px 10px;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #005fa3;
+}
+
+/* Main content area */
+main {
+  padding: 20px 0;
+}
+
+main h1 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+main p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+/* ================ */
+/* Desktop styles   */
+/* ================ */
+@media (min-width: 768px) {
+  body {
+    font-size: 16px;  /* larger font for desktop */
+  }
+
+  .container {
+    padding: 0 40px;  /* more spacing on sides */
+  }
+
+  header {
+    flex-direction: row;   /* horizontal on desktop */
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .logo {
+    margin-bottom: 0;  /* no extra margin when horizontal */
+  }
+
+  nav ul {
+    flex-direction: row;   /* horizontal on desktop */
+    gap: 20px;
+  }
+
+  main h1 {
+    font-size: 2.2rem;
+  }
+
+  main p {
+    font-size: 1.1rem;
+  }
+}
