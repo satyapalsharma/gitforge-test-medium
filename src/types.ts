@@ -25,3 +25,18 @@ export interface SearchQuery {
   page?: number;
   limit?: number;
 }
+
+// --- Chart data types ---
+
+export interface ChartDataPoint {
+  label: string;
+  value: number;
+  category?: string;
+}
+
+export interface ChartDataset {
+  id: string;
+  title: string;
+  type: 'line' | 'bar' | 'pie';
+  dataPoints: ChartDataPoint[];
+}
